@@ -1,0 +1,87 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 315,
+            "y": 17
+          },
+          "nodeIndex": "dim_account",
+          "nodeLineageTag": "8d144e14-ba4a-476f-aa78-83692f4e58f1",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 5
+        },
+        {
+          "location": {
+            "x": 316,
+            "y": 342
+          },
+          "nodeIndex": "dim_date",
+          "nodeLineageTag": "4e1256cf-778c-4bfe-b382-700a578a9c89",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 312,
+            "y": 672
+          },
+          "nodeIndex": "dim_unit",
+          "nodeLineageTag": "a414ebb4-220f-4317-847e-796075e062d5",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 0,
+            "y": 350
+          },
+          "nodeIndex": "fact_budget_plan",
+          "nodeLineageTag": "7aa9baa0-442a-4221-9414-262a8c58d230",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 4
+        },
+        {
+          "location": {
+            "x": 627.80000305175781,
+            "y": 332.79999923706055
+          },
+          "nodeIndex": "fact_financial_ledger",
+          "nodeLineageTag": "97e765b0-3ae4-4da1-90d9-c2af5b340384",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 3
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 58.280542986425345,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

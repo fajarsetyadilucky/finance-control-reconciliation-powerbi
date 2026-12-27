@@ -1,0 +1,19 @@
+account_key,account_code,account_name,expense_class,account_group,is_capex,cap_threshold_idr,default_tax_type,alloc_weight
+ACC_5101,5.1.01.01,Belanja Gaji & Tunjangan ASN,5.1 - Belanja Operasi,Belanja Pegawai,0,0,PPh21,0.34
+ACC_5102,5.1.01.02,Tambahan Penghasilan Pegawai (TPP),5.1 - Belanja Operasi,Belanja Pegawai,0,0,PPh21,0.08
+ACC_5103,5.1.02.01,Belanja ATK & Bahan Habis Pakai,5.1 - Belanja Operasi,Barang Habis Pakai,0,10000000,PPN+PPh22,0.05
+ACC_5104,5.1.02.02,"Belanja Listrik, Air & Internet",5.1 - Belanja Operasi,Jasa & Utilitas,0,0,Bebas Pajak,0.04
+ACC_5105,5.1.02.03,Pemeliharaan Rutin Gedung & Kendaraan,5.1 - Belanja Operasi,Pemeliharaan & Operasional,0,10000000,PPN+PPh23,0.05
+ACC_5106,5.1.02.04,Belanja Perjalanan Dinas,5.1 - Belanja Operasi,Jasa & Utilitas,0,0,Bebas Pajak,0.04
+ACC_5107,5.1.02.05,Belanja Makan & Minum Rapat/Kegiatan,5.1 - Belanja Operasi,Jasa & Utilitas,0,0,PBJT_10,0.03
+ACC_5108,5.1.02.06,Belanja Lisensi Software & Jasa Konsultan,5.1 - Belanja Operasi,Pemeliharaan & Operasional,0,0,PPN+PPh23,0.04
+ACC_5109,5.1.02.07,Honorarium Narasumber & Tenaga Ahli,5.1 - Belanja Operasi,Jasa & Utilitas,0,0,PPh21,0.03
+ACC_5110,5.1.02.08,"Belanja Cetak, Penggandaan & Publikasi",5.1 - Belanja Operasi,Barang Habis Pakai,0,10000000,PPN+PPh22,0.02
+ACC_5111,5.1.05.01,Belanja Hibah & Bantuan ke Masyarakat,5.1 - Belanja Operasi,Hibah & Bantuan,0,0,Bebas Pajak,0.06
+ACC_5201,5.2.02.01,Modal Peralatan Komputer & Server IT,5.2 - Belanja Modal,Peralatan IT & Kantor,1,10000000,PPN+PPh22,0.04
+ACC_5202,5.2.02.02,Modal Alat Kesehatan & Teknis Lapangan,5.2 - Belanja Modal,Mesin & Peralatan,1,10000000,PPN+PPh22,0.05
+ACC_5203,5.2.02.03,Modal Kendaraan Dinas Operasional,5.2 - Belanja Modal,Kendaraan Dinas,1,25000000,PPN+PPh22,0.03
+ACC_5204,5.2.03.01,Modal Pembangunan & Rehabilitasi Gedung,5.2 - Belanja Modal,Gedung & Bangunan,1,25000000,PPh4_2,0.04
+ACC_5205,5.2.04.01,"Modal Jalan, Irigasi & Drainase",5.2 - Belanja Modal,"Jalan, Irigasi & Jaringan",1,50000000,PPh4_2,0.04
+ACC_5206,5.2.02.04,Modal Mebel & Perlengkapan Kantor,5.2 - Belanja Modal,Peralatan IT & Kantor,1,10000000,PPN+PPh22,0.01
+ACC_5207,5.2.05.01,Modal Aplikasi & Sistem Informasi Daerah,5.2 - Belanja Modal,Aset Tak Berwujud,1,25000000,PPN+PPh23,0.01

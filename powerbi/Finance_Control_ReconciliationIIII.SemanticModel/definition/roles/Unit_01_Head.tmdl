@@ -1,0 +1,7 @@
+role Unit_01_Head
+	modelPermission: read
+
+	tablePermission dim_unit = [unit_key] == "UNIT_01"
+
+	annotation PBI_Id = 20b01224cbae4a1ab032c4543663d122
+

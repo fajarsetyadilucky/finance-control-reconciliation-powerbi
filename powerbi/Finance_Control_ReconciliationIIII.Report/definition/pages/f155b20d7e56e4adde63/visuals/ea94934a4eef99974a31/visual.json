@@ -1,0 +1,281 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "ea94934a4eef99974a31",
+  "position": {
+    "x": 0,
+    "y": 79.746544186622771,
+    "z": 5,
+    "height": 149.34352820403902,
+    "width": 1280.294518487053,
+    "tabOrder": 5
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_budget_plan"
+                    }
+                  },
+                  "Property": "Total Pagu Anggaran"
+                }
+              },
+              "queryRef": "fact_budget_plan.Total Pagu Anggaran",
+              "nativeQueryRef": "Total Pagu Anggaran"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_financial_ledger"
+                    }
+                  },
+                  "Property": "Realisasi Tercatat (BKU)"
+                }
+              },
+              "queryRef": "fact_financial_ledger.Realisasi Tercatat (BKU)",
+              "nativeQueryRef": "Realisasi Tercatat (BKU)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_budget_plan"
+                    }
+                  },
+                  "Property": "Serapan Anggaran %"
+                }
+              },
+              "queryRef": "fact_budget_plan.Serapan Anggaran %",
+              "nativeQueryRef": "Serapan Anggaran %"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_budget_plan"
+                    }
+                  },
+                  "Property": "Sisa Pagu Anggaran"
+                }
+              },
+              "queryRef": "fact_budget_plan.Sisa Pagu Anggaran",
+              "nativeQueryRef": "Sisa Pagu Anggaran"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_budget_plan"
+                    }
+                  },
+                  "Property": "Pertumbuhan YoY %"
+                }
+              },
+              "queryRef": "fact_budget_plan.Pertumbuhan YoY %",
+              "nativeQueryRef": "Pertumbuhan YoY %"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "fact_budget_plan"
+                  }
+                },
+                "Property": "Total Pagu Anggaran"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "objects": {
+      "value": [
+        {
+          "properties": {
+            "labelPrecision": {
+              "expr": {
+                "Literal": {
+                  "Value": "2L"
+                }
+              }
+            },
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_budget_plan.Total Pagu Anggaran"
+          }
+        },
+        {
+          "properties": {
+            "labelPrecision": {
+              "expr": {
+                "Literal": {
+                  "Value": "2L"
+                }
+              }
+            },
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_financial_ledger.Realisasi Tercatat (BKU)"
+          }
+        },
+        {
+          "properties": {
+            "labelPrecision": {
+              "expr": {
+                "Literal": {
+                  "Value": "2L"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_budget_plan.Serapan Anggaran %"
+          }
+        },
+        {
+          "properties": {
+            "labelPrecision": {
+              "expr": {
+                "Literal": {
+                  "Value": "2L"
+                }
+              }
+            },
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_budget_plan.Sisa Pagu Anggaran"
+          }
+        },
+        {
+          "properties": {
+            "labelPrecision": {
+              "expr": {
+                "Literal": {
+                  "Value": "2L"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_budget_plan.Pertumbuhan YoY %"
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "41293590049de025ae65",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "fact_budget_plan"
+              }
+            },
+            "Property": "Total Pagu Anggaran"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "02f2cc8770e807cd502d",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "fact_financial_ledger"
+              }
+            },
+            "Property": "Realisasi Tercatat (BKU)"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "9bff1fed705e89277413",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "fact_budget_plan"
+              }
+            },
+            "Property": "Serapan Anggaran %"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "df0ceae58c45dfe144c0",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "fact_budget_plan"
+              }
+            },
+            "Property": "Sisa Pagu Anggaran"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "bc6d77c0965a0d8090eb",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "fact_budget_plan"
+              }
+            },
+            "Property": "Pertumbuhan YoY %"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

@@ -1,0 +1,255 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "870dbcbd84adc1a9bbd7",
+  "position": {
+    "x": 0,
+    "y": 79.746544186622771,
+    "z": 5000,
+    "height": 149.34352820403902,
+    "width": 1280.294518487053,
+    "tabOrder": 5000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_financial_ledger"
+                    }
+                  },
+                  "Property": "Realisasi Tercatat (BKU)"
+                }
+              },
+              "queryRef": "fact_financial_ledger.Realisasi Tercatat (BKU)",
+              "nativeQueryRef": "Realisasi Tercatat (BKU)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_financial_ledger"
+                    }
+                  },
+                  "Property": "Dana Cair Bank (SP2D)"
+                }
+              },
+              "queryRef": "fact_financial_ledger.Dana Cair Bank (SP2D)",
+              "nativeQueryRef": "Dana Cair Bank (SP2D)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_financial_ledger"
+                    }
+                  },
+                  "Property": "Selisih Rekon Netto"
+                }
+              },
+              "queryRef": "fact_financial_ledger.Selisih Rekon Netto",
+              "nativeQueryRef": "Selisih Rekon Netto"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_financial_ledger"
+                    }
+                  },
+                  "Property": "Kasus Selisih Terbuka"
+                }
+              },
+              "queryRef": "fact_financial_ledger.Kasus Selisih Terbuka",
+              "nativeQueryRef": "Kasus Selisih Terbuka"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_financial_ledger"
+                    }
+                  },
+                  "Property": "Kasus Kritis (>30 Hari)"
+                }
+              },
+              "queryRef": "fact_financial_ledger.Kasus Kritis (>30 Hari)",
+              "nativeQueryRef": "Kasus Kritis (>30 Hari)"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "fact_financial_ledger"
+                  }
+                },
+                "Property": "Realisasi Tercatat (BKU)"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "objects": {
+      "value": [
+        {
+          "properties": {
+            "labelPrecision": {
+              "expr": {
+                "Literal": {
+                  "Value": "2L"
+                }
+              }
+            },
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_financial_ledger.Realisasi Tercatat (BKU)"
+          }
+        },
+        {
+          "properties": {
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_financial_ledger.Dana Cair Bank (SP2D)"
+          }
+        },
+        {
+          "properties": {
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_financial_ledger.Selisih Rekon Netto"
+          }
+        }
+      ],
+      "smallMultiplesHeader": [
+        {
+          "properties": {
+            "displayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "default"
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "24450db5fb196bb77d56",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "fact_financial_ledger"
+              }
+            },
+            "Property": "Realisasi Tercatat (BKU)"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "85838a6f507d361ea226",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "fact_financial_ledger"
+              }
+            },
+            "Property": "Dana Cair Bank (SP2D)"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "f13fc571d843c6b15990",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "fact_financial_ledger"
+              }
+            },
+            "Property": "Selisih Rekon Netto"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "9aa04e06e64c2b616453",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "fact_financial_ledger"
+              }
+            },
+            "Property": "Kasus Selisih Terbuka"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "0e83e563bb6da4fbcdd4",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "fact_financial_ledger"
+              }
+            },
+            "Property": "Kasus Kritis (>30 Hari)"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

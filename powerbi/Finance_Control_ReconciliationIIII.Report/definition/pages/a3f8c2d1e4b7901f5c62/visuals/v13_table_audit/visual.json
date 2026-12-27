@@ -1,0 +1,346 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "v13_table_audit",
+  "position": {
+    "x": 12.349955610646745,
+    "y": 506.34818003651657,
+    "z": 12,
+    "height": 203.08815893063536,
+    "width": 1256.9510377058243,
+    "tabOrder": 12
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_financial_ledger"
+                    }
+                  },
+                  "Property": "voucher_no"
+                }
+              },
+              "queryRef": "fact_financial_ledger.voucher_no",
+              "nativeQueryRef": "No_SPM",
+              "displayName": "No_SPM"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_unit"
+                    }
+                  },
+                  "Property": "unit_name"
+                }
+              },
+              "queryRef": "dim_unit.unit_name",
+              "nativeQueryRef": "Name Unit",
+              "displayName": "Name Unit"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_account"
+                    }
+                  },
+                  "Property": "account_code"
+                }
+              },
+              "queryRef": "dim_account.account_code",
+              "nativeQueryRef": "Kode Rek",
+              "displayName": "Kode Rek"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_account"
+                    }
+                  },
+                  "Property": "expense_class"
+                }
+              },
+              "queryRef": "dim_account.expense_class",
+              "nativeQueryRef": "klasifikasi Belanja",
+              "displayName": "klasifikasi Belanja"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_financial_ledger"
+                    }
+                  },
+                  "Property": "tx_description"
+                }
+              },
+              "queryRef": "fact_financial_ledger.tx_description",
+              "nativeQueryRef": "Uraian Transaksi",
+              "displayName": "Uraian Transaksi"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_financial_ledger"
+                    }
+                  },
+                  "Property": "Realisasi Tercatat (BKU)"
+                }
+              },
+              "queryRef": "fact_financial_ledger.Realisasi Tercatat (BKU)",
+              "nativeQueryRef": "Realisasi Tercatat (BKU)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_financial_ledger"
+                    }
+                  },
+                  "Property": "Total Pajak Seharusnya"
+                }
+              },
+              "queryRef": "fact_financial_ledger.Total Pajak Seharusnya",
+              "nativeQueryRef": "Pajak Seharusnya",
+              "displayName": "Pajak Seharusnya"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_financial_ledger"
+                    }
+                  },
+                  "Property": "Total Pajak Tercatat"
+                }
+              },
+              "queryRef": "fact_financial_ledger.Total Pajak Tercatat",
+              "nativeQueryRef": "Pajak Tercatat",
+              "displayName": "Pajak Tercatat"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_financial_ledger"
+                    }
+                  },
+                  "Property": "governance_flag"
+                }
+              },
+              "queryRef": "fact_financial_ledger.governance_flag",
+              "nativeQueryRef": "Jenis Pelanggaran",
+              "displayName": "Jenis Pelanggaran"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Detail Temuan Audit Belanja & Pajak'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "filter_audit_bukan_bersih",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "fact_financial_ledger"
+              }
+            },
+            "Property": "governance_flag"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "f",
+              "Entity": "fact_financial_ledger",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "Not": {
+                  "Expression": {
+                    "In": {
+                      "Expressions": [
+                        {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Source": "f"
+                              }
+                            },
+                            "Property": "governance_flag"
+                          }
+                        }
+                      ],
+                      "Values": [
+                        [
+                          {
+                            "Literal": {
+                              "Value": "'Bersih'"
+                            }
+                          }
+                        ]
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "name": "467a59ff5d5c9791535d",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "fact_financial_ledger"
+              }
+            },
+            "Property": "voucher_no"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "b5349136e24e771438f0",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "dim_unit"
+              }
+            },
+            "Property": "unit_name"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "77485c3298b151057637",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "dim_account"
+              }
+            },
+            "Property": "account_code"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "a5b44400c5c4bed702f3",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "dim_account"
+              }
+            },
+            "Property": "expense_class"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "f1781e280d0b104f0fc2",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "fact_financial_ledger"
+              }
+            },
+            "Property": "tx_description"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "8ca4ff4e6f70014addd2",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "fact_financial_ledger"
+              }
+            },
+            "Property": "Realisasi Tercatat (BKU)"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "b99385dd2be0486e6a3d",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "fact_financial_ledger"
+              }
+            },
+            "Property": "Total Pajak Seharusnya"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "ce483394fce4f9928688",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "fact_financial_ledger"
+              }
+            },
+            "Property": "Total Pajak Tercatat"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

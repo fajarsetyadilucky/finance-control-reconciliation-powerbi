@@ -1,0 +1,96 @@
+table dim_unit
+	lineageTag: a414ebb4-220f-4317-847e-796075e062d5
+
+	column unit_key
+		dataType: string
+		lineageTag: 42b96810-fff9-4d4b-b217-81a762a2216c
+		summarizeBy: none
+		sourceColumn: unit_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column unit_code
+		dataType: string
+		lineageTag: 08ae9877-5c3c-4f4f-9efb-51f0b0e7c743
+		summarizeBy: none
+		sourceColumn: unit_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column unit_name
+		dataType: string
+		lineageTag: 8c4c213a-88ab-4ccf-a74f-f308f4c9115d
+		summarizeBy: none
+		sourceColumn: unit_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column sector_group
+		dataType: string
+		lineageTag: deb437a0-0381-4f63-8eed-9912ca44cef3
+		summarizeBy: none
+		sourceColumn: sector_group
+
+		annotation SummarizationSetBy = Automatic
+
+	column unit_head_name
+		dataType: string
+		lineageTag: 666c7791-99e4-4555-a89e-93186a1a7606
+		summarizeBy: none
+		sourceColumn: unit_head_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column rls_role
+		dataType: string
+		lineageTag: ab5dbee7-3f0f-4546-ab71-795f7f0289e4
+		summarizeBy: none
+		sourceColumn: rls_role
+
+		annotation SummarizationSetBy = Automatic
+
+	column rls_email
+		dataType: string
+		lineageTag: ec145999-f2f3-4395-8bea-f759b179aa7b
+		summarizeBy: none
+		sourceColumn: rls_email
+
+		annotation SummarizationSetBy = Automatic
+
+	column budget_tier
+		dataType: string
+		lineageTag: 52316861-ab21-42d6-a269-46887c107903
+		summarizeBy: none
+		sourceColumn: budget_tier
+
+		annotation SummarizationSetBy = Automatic
+
+	column profile_benchmark
+		dataType: string
+		lineageTag: f16f5a10-76e0-4af9-8cfb-3e202844e2a8
+		summarizeBy: none
+		sourceColumn: profile_benchmark
+
+		annotation SummarizationSetBy = Automatic
+
+	column target_absorption_pct
+		dataType: double
+		formatString: 0.0
+		lineageTag: 66ded9e5-35d6-4391-9d47-3aa0ad466d31
+		summarizeBy: none
+		sourceColumn: target_absorption_pct
+
+		annotation SummarizationSetBy = User
+
+	partition dim_unit = m
+		mode: import
+		source =
+				let
+				  Source = Csv.Document(File.Contents("D:\BOOTCAMP BUSSINESS INTELEGENCE & DATA ANALYST\project\portfolio BI Developer\data\dim_unit.csv"), [Delimiter = ",", Columns = 10, QuoteStyle = QuoteStyle.Csv]),
+				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"unit_key", type text}, {"unit_code", type text}, {"unit_name", type text}, {"sector_group", type text}, {"unit_head_name", type text}, {"rls_role", type text}, {"rls_email", type text}, {"budget_tier", type text}, {"profile_benchmark", type text}, {"target_absorption_pct", type number}}, "en-US")
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+

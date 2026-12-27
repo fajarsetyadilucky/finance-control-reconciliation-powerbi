@@ -1,0 +1,137 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "e21257cc15aa2973c341",
+  "position": {
+    "x": 636.52241632595269,
+    "y": 229.09007239066179,
+    "z": 7,
+    "height": 281.287810403724,
+    "width": 623.47298182268719,
+    "tabOrder": 7
+  },
+  "visual": {
+    "visualType": "clusteredBarChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_unit"
+                    }
+                  },
+                  "Property": "unit_name"
+                }
+              },
+              "queryRef": "dim_unit.unit_name",
+              "nativeQueryRef": "unit_name",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_budget_plan"
+                    }
+                  },
+                  "Property": "Serapan YTD %"
+                }
+              },
+              "queryRef": "fact_budget_plan.Serapan YTD %",
+              "nativeQueryRef": "Serapan YTD %"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "fact_budget_plan"
+                  }
+                },
+                "Property": "Serapan YTD %"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "objects": {
+      "categoryAxis": [
+        {
+          "properties": {
+            "maxMarginFactor": {
+              "expr": {
+                "Literal": {
+                  "Value": "40L"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Ranking Serapan YTD per OPD (%)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "d4b0a3f710d92caa7c7d",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "fact_budget_plan"
+              }
+            },
+            "Property": "Serapan YTD %"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "30d79cccc91d9240ff7d",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "dim_unit"
+              }
+            },
+            "Property": "unit_name"
+          }
+        },
+        "type": "Categorical"
+      }
+    ]
+  }
+}

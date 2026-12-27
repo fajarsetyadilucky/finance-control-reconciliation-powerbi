@@ -1,0 +1,78 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "b8b1ee74c51a9f5f2014",
+  "position": {
+    "x": 971.52984137087731,
+    "y": 13.722172900718606,
+    "z": 4000,
+    "height": 65.8664299234493,
+    "width": 297.77115194559377,
+    "tabOrder": 4000
+  },
+  "visual": {
+    "visualType": "slicer",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_account"
+                    }
+                  },
+                  "Property": "expense_class"
+                }
+              },
+              "queryRef": "dim_account.expense_class",
+              "nativeQueryRef": "Jenis Belanja",
+              "active": true,
+              "displayName": "Jenis Belanja"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "data": [
+        {
+          "properties": {
+            "mode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Dropdown'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "syncGroup": {
+      "groupName": "expense_class",
+      "fieldChanges": true,
+      "filterChanges": true
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "d54cc7ca06756cc451f0",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "dim_account"
+              }
+            },
+            "Property": "expense_class"
+          }
+        },
+        "type": "Categorical"
+      }
+    ]
+  }
+}

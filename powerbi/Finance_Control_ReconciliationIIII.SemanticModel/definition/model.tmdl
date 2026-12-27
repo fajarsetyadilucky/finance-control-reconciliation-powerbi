@@ -1,0 +1,29 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-ID
+	maxParallelismPerRefresh: 1
+	dataAccessOptions
+		fastCombine
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["dim_account","dim_date","dim_unit","fact_budget_plan","fact_financial_ledger"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table dim_account
+ref table dim_date
+ref table dim_unit
+ref table fact_budget_plan
+ref table fact_financial_ledger
+
+ref role Executive_All
+ref role Dynamic_Controller
+ref role Unit_01_Head
+ref role Unit_03_UnderAbsorbed
+
+ref cultureInfo en-US
+

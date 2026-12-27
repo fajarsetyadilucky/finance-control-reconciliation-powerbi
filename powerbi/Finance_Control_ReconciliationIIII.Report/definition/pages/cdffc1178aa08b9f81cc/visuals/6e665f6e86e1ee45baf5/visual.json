@@ -1,0 +1,608 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "6e665f6e86e1ee45baf5",
+  "position": {
+    "x": 10.977738320574884,
+    "y": 520.07035293723516,
+    "z": 8000,
+    "height": 200.34372435049164,
+    "width": 1258.3232549958961,
+    "tabOrder": 8000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_financial_ledger"
+                    }
+                  },
+                  "Property": "voucher_no"
+                }
+              },
+              "queryRef": "fact_financial_ledger.voucher_no",
+              "nativeQueryRef": "No SPM",
+              "displayName": "No SPM"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_financial_ledger"
+                    }
+                  },
+                  "Property": "date_key"
+                }
+              },
+              "queryRef": "fact_financial_ledger.date_key",
+              "nativeQueryRef": "Tgl BKU",
+              "displayName": "Tgl BKU"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_unit"
+                    }
+                  },
+                  "Property": "unit_name"
+                }
+              },
+              "queryRef": "dim_unit.unit_name",
+              "nativeQueryRef": "Nama Unit",
+              "displayName": "Nama Unit"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_financial_ledger"
+                    }
+                  },
+                  "Property": "recon_status"
+                }
+              },
+              "queryRef": "fact_financial_ledger.recon_status",
+              "nativeQueryRef": "Status Rekon",
+              "displayName": "Status Rekon"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_financial_ledger"
+                    }
+                  },
+                  "Property": "aging_bucket"
+                }
+              },
+              "queryRef": "fact_financial_ledger.aging_bucket",
+              "nativeQueryRef": "Umur Kasus",
+              "displayName": "Umur Kasus"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "fact_financial_ledger"
+                        }
+                      },
+                      "Property": "gross_ledger_idr"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(fact_financial_ledger.gross_ledger_idr)",
+              "nativeQueryRef": "Nominal BKU",
+              "displayName": "Nominal BKU"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "fact_financial_ledger"
+                        }
+                      },
+                      "Property": "bank_settled_idr"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(fact_financial_ledger.bank_settled_idr)",
+              "nativeQueryRef": "Cair SP2D",
+              "displayName": "Cair SP2D"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "fact_financial_ledger"
+                        }
+                      },
+                      "Property": "recon_variance_idr"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(fact_financial_ledger.recon_variance_idr)",
+              "nativeQueryRef": "Selisih Netto",
+              "displayName": "Selisih Netto"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_financial_ledger"
+                    }
+                  },
+                  "Property": "exception_root_cause"
+                }
+              },
+              "queryRef": "fact_financial_ledger.exception_root_cause",
+              "nativeQueryRef": "Masalah",
+              "displayName": "Masalah"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_financial_ledger"
+                    }
+                  },
+                  "Property": "pic_owner"
+                }
+              },
+              "queryRef": "fact_financial_ledger.pic_owner",
+              "nativeQueryRef": "PIC",
+              "displayName": "PIC"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Aggregation": {
+                "Expression": {
+                  "Column": {
+                    "Expression": {
+                      "SourceRef": {
+                        "Entity": "fact_financial_ledger"
+                      }
+                    },
+                    "Property": "bank_settled_idr"
+                  }
+                },
+                "Function": 0
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "objects": {
+      "values": [
+        {
+          "properties": {
+            "wordWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnHeaders": [
+        {
+          "properties": {
+            "columnAdjustment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'growToFit'"
+                }
+              }
+            },
+            "defaultColumnWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "90D"
+                }
+              }
+            },
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Left'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "127D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_financial_ledger.voucher_no"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "79D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_financial_ledger.date_key"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "203.73909110705372D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "dim_unit.unit_name"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "155D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_financial_ledger.recon_status"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "103D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_financial_ledger.aging_bucket"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "106D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Sum(fact_financial_ledger.gross_ledger_idr)"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "108.80085011198356D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Sum(fact_financial_ledger.bank_settled_idr)"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "106D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Sum(fact_financial_ledger.recon_variance_idr)"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "426D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_financial_ledger.exception_root_cause"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "133D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_financial_ledger.pic_owner"
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "9b112910415e7cc2f76c",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "fact_financial_ledger"
+              }
+            },
+            "Property": "is_open_exception"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "f",
+              "Entity": "fact_financial_ledger",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "In": {
+                  "Expressions": [
+                    {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Source": "f"
+                          }
+                        },
+                        "Property": "is_open_exception"
+                      }
+                    }
+                  ],
+                  "Values": [
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'Ya'"
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "howCreated": "User"
+      },
+      {
+        "name": "7b259622ee3e225691fa",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "fact_financial_ledger"
+              }
+            },
+            "Property": "voucher_no"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "44254d5a431bb685ac88",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "fact_financial_ledger"
+              }
+            },
+            "Property": "date_key"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "e2639dac305d4a7f2c7b",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "dim_unit"
+              }
+            },
+            "Property": "unit_name"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "855de12acbbd3e83e5f7",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "fact_financial_ledger"
+              }
+            },
+            "Property": "recon_status"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "4be0817a69f61a5a7319",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "fact_financial_ledger"
+              }
+            },
+            "Property": "aging_bucket"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "c19fb2ad66948d6eb07d",
+        "field": {
+          "Aggregation": {
+            "Expression": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "fact_financial_ledger"
+                  }
+                },
+                "Property": "gross_ledger_idr"
+              }
+            },
+            "Function": 0
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "a7ec3f220b1fda42f2de",
+        "field": {
+          "Aggregation": {
+            "Expression": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "fact_financial_ledger"
+                  }
+                },
+                "Property": "bank_settled_idr"
+              }
+            },
+            "Function": 0
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "2dc10f30a04cb78bed8a",
+        "field": {
+          "Aggregation": {
+            "Expression": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "fact_financial_ledger"
+                  }
+                },
+                "Property": "recon_variance_idr"
+              }
+            },
+            "Function": 0
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "d2009c67f076cceeaac2",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "fact_financial_ledger"
+              }
+            },
+            "Property": "exception_root_cause"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "01311dffe55e7db5f700",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "fact_financial_ledger"
+              }
+            },
+            "Property": "pic_owner"
+          }
+        },
+        "type": "Categorical"
+      }
+    ]
+  }
+}

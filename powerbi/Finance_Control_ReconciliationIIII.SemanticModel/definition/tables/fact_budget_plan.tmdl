@@ -1,0 +1,184 @@
+table fact_budget_plan
+	lineageTag: 7aa9baa0-442a-4221-9414-262a8c58d230
+
+	measure 'Total Pagu Anggaran' =
+			
+			SUM ( fact_budget_plan[approved_budget_idr] )
+		displayFolder: 01. Anggaran & Realisasi
+		lineageTag: d246419f-eb1c-5c68-b1e0-aa65448917af
+
+		formatStringDefinition =
+				VAR _v = ABS ( SELECTEDMEASURE () )
+				RETURN
+				    SWITCH (
+				        TRUE (),
+				        _v >= 1000000000000, """Rp ""#,0,,,,.00"" T""",
+				        _v >= 1000000000, """Rp ""#,0,,,.00"" M""",
+				        _v >= 1000000, """Rp ""#,0,,.00"" Jt""",
+				        """Rp ""#,0"
+				    )
+
+	measure 'Pagu YTD (Jan-Nov)' =
+			
+			CALCULATE ( [Total Pagu Anggaran], dim_date[is_ytd_closed] = 1 )
+		formatString: #,##0
+		displayFolder: 01. Anggaran & Realisasi
+		lineageTag: 700758e0-f379-50f5-8ac7-d0a721799311
+
+	measure 'Sisa Pagu Anggaran' =
+			
+			[Total Pagu Anggaran] - [Realisasi Tercatat (BKU)]
+		displayFolder: 01. Anggaran & Realisasi
+		lineageTag: c3de8386-b8b6-534f-9013-9cc395743677
+
+		formatStringDefinition =
+				VAR _v = ABS ( SELECTEDMEASURE () )
+				RETURN
+				    SWITCH (
+				        TRUE (),
+				        _v >= 1000000000000, """Rp ""#,0,,,,.00"" T""",
+				        _v >= 1000000000, """Rp ""#,0,,,.00"" M""",
+				        _v >= 1000000, """Rp ""#,0,,.00"" Jt""",
+				        """Rp ""#,0"
+				    )
+
+	measure 'Serapan Anggaran %' =
+			
+			DIVIDE ( [Realisasi Tercatat (BKU)], [Total Pagu Anggaran], 0 )
+		formatString: 0.00%
+		displayFolder: 01. Anggaran & Realisasi
+		lineageTag: 4524352c-e01a-5cc5-a4d3-a2be0d3449ce
+
+	measure 'Serapan YTD %' =
+			
+			DIVIDE ( [Realisasi Tercatat (BKU)], [Pagu YTD (Jan-Nov)], 0 )
+		formatString: 0.00%
+		displayFolder: 01. Anggaran & Realisasi
+		lineageTag: bc4d68dd-ab13-5589-9304-8c37a0743383
+
+	measure 'Selisih vs Pagu YTD' =
+			
+			[Realisasi Tercatat (BKU)] - [Pagu YTD (Jan-Nov)]
+		displayFolder: 01. Anggaran & Realisasi
+		lineageTag: df6baf83-0a92-55ad-917a-c0037c30201b
+
+		formatStringDefinition =
+				VAR _v = ABS ( SELECTEDMEASURE () )
+				RETURN
+				    SWITCH (
+				        TRUE (),
+				        _v >= 1000000000000, """Rp ""#,0,,,,.00"" T"";(""Rp ""#,0,,,,.00"" T"")",
+				        _v >= 1000000000, """Rp ""#,0,,,.00"" M"";(""Rp ""#,0,,,.00"" M"")",
+				        _v >= 1000000, """Rp ""#,0,,.00"" Jt"";(""Rp ""#,0,,.00"" Jt"")",
+				        """Rp ""#,0;(""Rp ""#,0)"
+				    )
+
+	measure 'Deviasi Pagu %' =
+			
+			DIVIDE ( [Selisih vs Pagu YTD], [Pagu YTD (Jan-Nov)], 0 )
+		formatString: +0.00%;-0.00%;0.00%
+		displayFolder: 01. Anggaran & Realisasi
+		lineageTag: 6f4aea5c-640e-5d89-871b-2b84aa55c746
+
+	measure 'Status Kontrol Unit' =
+			
+			VAR _abs = [Serapan YTD %]
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( [Total Pagu Anggaran] ), BLANK (),
+			        _abs > 1.00, "Lampaui Pagu YTD",
+			        _abs < 0.78, "Serapan Rendah (Idle)",
+			        "Sesuai Target"
+			    )
+		displayFolder: 01. Anggaran & Realisasi
+		lineageTag: b8e18e1e-af23-51e8-b240-4b8806cf4af2
+
+	measure 'Realisasi Tahun Lalu' =
+			
+			CALCULATE ( [Realisasi Tercatat (BKU)], SAMEPERIODLASTYEAR ( dim_date[date_key] ) )
+		formatString: #,##0
+		displayFolder: 02. Tren Waktu (YoY & MoM)
+		lineageTag: 496cbbb1-736e-5b84-90a7-5245fd6fd827
+
+	measure 'Pertumbuhan YoY %' =
+			
+			VAR _ly = [Realisasi Tahun Lalu]
+			RETURN
+			    DIVIDE ( [Realisasi Tercatat (BKU)] - _ly, _ly )
+		formatString: +0.00%;-0.00%;0.00%
+		displayFolder: 02. Tren Waktu (YoY & MoM)
+		lineageTag: cda412f1-dba8-55b9-b442-0c676a4617a2
+
+	measure 'Pertumbuhan MoM %' =
+			
+			VAR _pm = CALCULATE ( [Realisasi Tercatat (BKU)], DATEADD ( dim_date[date_key], -1, MONTH ) )
+			RETURN
+			    DIVIDE ( [Realisasi Tercatat (BKU)] - _pm, _pm )
+		formatString: +0.00%;-0.00%;0.00%
+		displayFolder: 02. Tren Waktu (YoY & MoM)
+		lineageTag: f77f53ce-b35c-5ce0-b36f-0030e6bb93b6
+
+	measure 'Kumulatif Realisasi YTD' =
+			
+			TOTALYTD ( [Realisasi Tercatat (BKU)], dim_date[date_key] )
+		formatString: #,##0
+		displayFolder: 02. Tren Waktu (YoY & MoM)
+		lineageTag: d0eafc3e-5bc7-58f2-abf4-efa8e0bdb072
+
+	column budget_id
+		dataType: string
+		lineageTag: 83eec9be-fb3d-4f26-a753-733b12bbd3e3
+		summarizeBy: none
+		sourceColumn: budget_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_key
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 09f14c62-40d3-4f60-b99c-cdd3571b85bf
+		summarizeBy: none
+		sourceColumn: date_key
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column unit_key
+		dataType: string
+		lineageTag: 1497513f-6789-4221-9518-9820261cd63b
+		summarizeBy: none
+		sourceColumn: unit_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column account_key
+		dataType: string
+		lineageTag: 9a1be164-24b4-4794-8535-6833e085e198
+		summarizeBy: none
+		sourceColumn: account_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column approved_budget_idr
+		dataType: int64
+		formatString: 0
+		lineageTag: c78ba881-ae38-46b8-93fb-e681345be163
+		summarizeBy: sum
+		sourceColumn: approved_budget_idr
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_budget_plan = m
+		mode: import
+		source =
+				let
+				  Source = Csv.Document(File.Contents("D:\BOOTCAMP BUSSINESS INTELEGENCE & DATA ANALYST\project\portfolio BI Developer\data\fact_budget_plan.csv"), [Delimiter = ",", Columns = 5, QuoteStyle = QuoteStyle.Csv]),
+				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"budget_id", type text}, {"date_key", type date}, {"unit_key", type text}, {"account_key", type text}, {"approved_budget_idr", Int64.Type}}, "en-US")
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+

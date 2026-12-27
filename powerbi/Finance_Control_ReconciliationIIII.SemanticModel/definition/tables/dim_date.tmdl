@@ -1,0 +1,137 @@
+table dim_date
+	lineageTag: 4e1256cf-778c-4bfe-b382-700a578a9c89
+	dataCategory: Time
+
+	column date_key
+		dataType: dateTime
+		isKey
+		formatString: Long Date
+		lineageTag: fbdaa6dc-b863-4fcb-a4c6-1d4a61549b12
+		summarizeBy: none
+		sourceColumn: date_key
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column date_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 9735261d-01b2-4568-9691-35ab2504c4f5
+		summarizeBy: none
+		sourceColumn: date_id
+
+		annotation SummarizationSetBy = User
+
+	column year
+		dataType: int64
+		formatString: 0
+		lineageTag: d5273f67-2fda-45a1-b005-25c5ef168ddf
+		summarizeBy: none
+		sourceColumn: year
+
+		annotation SummarizationSetBy = User
+
+	column quarter_num
+		dataType: int64
+		formatString: 0
+		lineageTag: dd4985c5-1148-4ba1-b803-0e570208c6f1
+		summarizeBy: none
+		sourceColumn: quarter_num
+
+		annotation SummarizationSetBy = User
+
+	column quarter_label
+		dataType: string
+		lineageTag: 7740fade-8036-4d15-a485-625b38f2d06d
+		summarizeBy: none
+		sourceColumn: quarter_label
+
+		annotation SummarizationSetBy = Automatic
+
+	column month_num
+		dataType: int64
+		formatString: 0
+		lineageTag: f7db5582-b075-4a6a-97ca-371fac887d1d
+		summarizeBy: none
+		sourceColumn: month_num
+
+		annotation SummarizationSetBy = User
+
+	column month_name
+		dataType: string
+		lineageTag: c5c8831f-498e-45ef-96b9-f5605f3a5857
+		summarizeBy: none
+		sourceColumn: month_name
+		sortByColumn: month_num
+
+		annotation SummarizationSetBy = Automatic
+
+	column month_short
+		dataType: string
+		lineageTag: 0c06d21e-791a-4b7a-97fc-4931deda52f1
+		summarizeBy: none
+		sourceColumn: month_short
+		sortByColumn: month_num
+
+		annotation SummarizationSetBy = Automatic
+
+	column year_month
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: a5cd2a01-e5ed-413b-bb42-9376fc49e812
+		summarizeBy: none
+		sourceColumn: year_month
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column year_month_sort
+		dataType: int64
+		formatString: 0
+		lineageTag: 4cce384c-658a-4275-aafe-f00cb4b0e3c0
+		summarizeBy: none
+		sourceColumn: year_month_sort
+
+		annotation SummarizationSetBy = User
+
+	column day_of_month
+		dataType: int64
+		formatString: 0
+		lineageTag: db67631e-e065-409e-a00f-618ba30bd2aa
+		summarizeBy: none
+		sourceColumn: day_of_month
+
+		annotation SummarizationSetBy = User
+
+	column is_month_end
+		dataType: int64
+		formatString: 0
+		lineageTag: 091aff2b-ac7d-48d6-bd44-e84c2340a22f
+		summarizeBy: none
+		sourceColumn: is_month_end
+
+		annotation SummarizationSetBy = User
+
+	column is_ytd_closed
+		dataType: int64
+		formatString: 0
+		lineageTag: c51a3cae-0a18-4ccd-994c-56fa1934cc65
+		summarizeBy: none
+		sourceColumn: is_ytd_closed
+
+		annotation SummarizationSetBy = User
+
+	partition dim_date = m
+		mode: import
+		source =
+				let
+				  Source = Csv.Document(File.Contents("D:\BOOTCAMP BUSSINESS INTELEGENCE & DATA ANALYST\project\portfolio BI Developer\data\dim_date.csv"), [Delimiter = ",", Columns = 13, QuoteStyle = QuoteStyle.Csv]),
+				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"date_key", type date}, {"date_id", Int64.Type}, {"year", Int64.Type}, {"quarter_num", Int64.Type}, {"quarter_label", type text}, {"month_num", Int64.Type}, {"month_name", type text}, {"month_short", type text}, {"year_month", type date}, {"year_month_sort", Int64.Type}, {"day_of_month", Int64.Type}, {"is_month_end", Int64.Type}, {"is_ytd_closed", Int64.Type}}, "en-US")
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+

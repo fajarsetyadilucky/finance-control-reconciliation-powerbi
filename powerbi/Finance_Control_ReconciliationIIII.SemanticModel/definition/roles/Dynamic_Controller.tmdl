@@ -1,0 +1,7 @@
+role Dynamic_Controller
+	modelPermission: read
+
+	tablePermission dim_unit = [rls_email] = USERPRINCIPALNAME()
+
+	annotation PBI_Id = d725af3c7d5e45308050e815e23002b5
+

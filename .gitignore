@@ -1,0 +1,28 @@
+# Power BI local cache & user settings
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+
+# Experimental / downloaded templates & orphan root pointer
+Tabs/
+json file.json
+Finance_Control_ReconciliationII.pbip
+
+# Intermediate / backup Power BI versions (keep only final Finance_Control_ReconciliationIIII.*)
+powerbi/Finance_Control_Reconciliation.pbix
+powerbi/Finance_Control_Reconciliation.pbip
+powerbi/Finance_Control_Reconciliation.Report/
+powerbi/Finance_Control_Reconciliation.SemanticModel/
+powerbi/Finance_Control_ReconciliationII.pbip
+powerbi/Finance_Control_ReconciliationII.Report/
+powerbi/Finance_Control_ReconciliationII.SemanticModel/
+powerbi/Finance_Control_ReconciliationIII.pbip
+powerbi/Finance_Control_ReconciliationIII.Report/
+powerbi/Finance_Control_ReconciliationIII.SemanticModel/
+
+# Python & OS artifacts
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.DS_Store
+Thumbs.db

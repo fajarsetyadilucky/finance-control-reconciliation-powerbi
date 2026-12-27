@@ -1,0 +1,361 @@
+table fact_financial_ledger
+	lineageTag: 97e765b0-3ae4-4da1-90d9-c2af5b340384
+
+	measure 'Realisasi Tercatat (BKU)' =
+			
+			SUM ( fact_financial_ledger[gross_ledger_idr] )
+		displayFolder: 03. Rekonsiliasi Kas & SP2D
+		lineageTag: 761515be-3370-5c77-a50c-2fd581019f70
+
+		formatStringDefinition =
+				VAR _v = ABS ( SELECTEDMEASURE () )
+				RETURN
+				    SWITCH (
+				        TRUE (),
+				        _v >= 1000000000000, """Rp ""#,0,,,,.00"" T""",
+				        _v >= 1000000000, """Rp ""#,0,,,.00"" M""",
+				        _v >= 1000000, """Rp ""#,0,,.00"" Jt""",
+				        """Rp ""#,0"
+				    )
+
+	measure 'Dana Cair Bank (SP2D)' =
+			
+			SUM ( fact_financial_ledger[bank_settled_idr] )
+		displayFolder: 03. Rekonsiliasi Kas & SP2D
+		lineageTag: 998eb6d2-6dac-5fcf-b768-3dc7c53e350b
+
+		formatStringDefinition =
+				VAR _v = ABS ( SELECTEDMEASURE () )
+				RETURN
+				    SWITCH (
+				        TRUE (),
+				        _v >= 1000000000000, """Rp ""#,0,,,,.00"" T"";(""Rp ""#,0,,,,.00"" T"")",
+				        _v >= 1000000000, """Rp ""#,0,,,.00"" M"";(""Rp ""#,0,,,.00"" M"")",
+				        _v >= 1000000, """Rp ""#,0,,.00"" Jt"";(""Rp ""#,0,,.00"" Jt"")",
+				        """Rp ""#,0;(""Rp ""#,0)"
+				    )
+
+	measure 'Selisih Rekon Netto' =
+			
+			SUM ( fact_financial_ledger[recon_variance_idr] )
+		displayFolder: 03. Rekonsiliasi Kas & SP2D
+		lineageTag: 78c01fd0-05f5-50eb-9463-f9cad81bbb48
+
+		formatStringDefinition =
+				VAR _v = ABS ( SELECTEDMEASURE () )
+				RETURN
+				    SWITCH (
+				        TRUE (),
+				        _v >= 1000000000000, """Rp ""#,0,,,,.00"" T"";(""Rp ""#,0,,,,.00"" T"")",
+				        _v >= 1000000000, """Rp ""#,0,,,.00"" M"";(""Rp ""#,0,,,.00"" M"")",
+				        _v >= 1000000, """Rp ""#,0,,.00"" Jt"";(""Rp ""#,0,,.00"" Jt"")",
+				        """Rp ""#,0;(""Rp ""#,0)"
+				    )
+
+	measure 'Realisasi Netto (Setelah Pajak)' =
+			
+			SUM ( fact_financial_ledger[net_ledger_idr] )
+		formatString: #,##0
+		displayFolder: 03. Rekonsiliasi Kas & SP2D
+		lineageTag: 8d48b889-4065-5d71-a8f2-8b71b2dbe0b5
+
+	measure 'Total Transaksi' =
+			
+			COUNTROWS ( fact_financial_ledger )
+		formatString: #,##0
+		displayFolder: 03. Rekonsiliasi Kas & SP2D
+		lineageTag: cc30d447-39fd-5db7-92c3-b86853c8bf05
+
+	measure 'Kasus Selisih Terbuka' =
+			
+			VAR _hasil = CALCULATE ( COUNTROWS ( fact_financial_ledger ), fact_financial_ledger[is_open_exception] = "Ya" )
+			RETURN IF ( ISBLANK ( _hasil ), 0, _hasil )
+		formatString: #,##0
+		displayFolder: 03. Rekonsiliasi Kas & SP2D
+		lineageTag: 3291010e-d197-5acb-88e9-9499849cfb2d
+
+	measure 'Nilai Selisih Terbuka' =
+			
+			CALCULATE ( [Selisih Rekon Netto], fact_financial_ledger[is_open_exception] = "Ya" )
+		formatString: #,##0
+		displayFolder: 03. Rekonsiliasi Kas & SP2D
+		lineageTag: d21da62c-28f8-5c3d-964b-0cd4ea5220d2
+
+	measure 'Kasus Kritis (>30 Hari)' =
+			
+			VAR _hasil = CALCULATE ( [Kasus Selisih Terbuka], fact_financial_ledger[aging_bucket] = ">30 Hari (Kritis)" )
+			RETURN IF ( ISBLANK ( _hasil ), 0, _hasil )
+		formatString: #,##0
+		displayFolder: 03. Rekonsiliasi Kas & SP2D
+		lineageTag: 1c4c5211-ad24-592b-acd7-828d5e963fda
+
+	measure 'Tingkat Kecocokan Rekon %' =
+			
+			DIVIDE ( CALCULATE ( [Total Transaksi], fact_financial_ledger[recon_status] = "Cocok (Matched)" ), [Total Transaksi], 0 )
+		formatString: 0.00%
+		displayFolder: 03. Rekonsiliasi Kas & SP2D
+		lineageTag: 2b4859d4-67cb-5a89-85f9-b827489050b6
+
+	measure 'Total Pajak Tercatat' =
+			
+			SUM ( fact_financial_ledger[tax_recorded_idr] )
+		formatString: #,##0
+		displayFolder: 04. Audit Pajak & Belanja
+		lineageTag: 28785683-c4e9-5622-962b-82175126dfb4
+
+	measure 'Total Pajak Seharusnya' =
+			
+			SUM ( fact_financial_ledger[tax_expected_idr] )
+		formatString: #,##0
+		displayFolder: 04. Audit Pajak & Belanja
+		lineageTag: 7c8af9b4-42d8-5a94-89e7-a84f7ded88da
+
+	measure 'Selisih Pajak' =
+			
+			[Total Pajak Tercatat] - [Total Pajak Seharusnya]
+		formatString: #,##0;(#,##0);0
+		displayFolder: 04. Audit Pajak & Belanja
+		lineageTag: 0afb6c83-7ed4-5569-bf33-9ba69b3920c7
+
+	measure 'Belanja Operasi (5.1)' =
+			
+			CALCULATE ( [Realisasi Tercatat (BKU)], dim_account[expense_class] = "5.1 - Belanja Operasi" )
+		displayFolder: 04. Audit Pajak & Belanja
+		lineageTag: d6748ee6-7b6a-5a99-88c0-1ebaaa7d3c73
+
+		formatStringDefinition =
+				VAR _v = ABS ( SELECTEDMEASURE () )
+				RETURN
+				    SWITCH (
+				        TRUE (),
+				        _v >= 1000000000000, """Rp ""#,0,,,,.00"" T""",
+				        _v >= 1000000000, """Rp ""#,0,,,.00"" M""",
+				        _v >= 1000000, """Rp ""#,0,,.00"" Jt""",
+				        """Rp ""#,0"
+				    )
+
+	measure 'Belanja Modal (5.2)' =
+			
+			CALCULATE ( [Realisasi Tercatat (BKU)], dim_account[expense_class] = "5.2 - Belanja Modal" )
+		displayFolder: 04. Audit Pajak & Belanja
+		lineageTag: 476a655f-288c-5131-b70c-e44e56fff15c
+
+		formatStringDefinition =
+				VAR _v = ABS ( SELECTEDMEASURE () )
+				RETURN
+				    SWITCH (
+				        TRUE (),
+				        _v >= 1000000000000, """Rp ""#,0,,,,.00"" T""",
+				        _v >= 1000000000, """Rp ""#,0,,,.00"" M""",
+				        _v >= 1000000, """Rp ""#,0,,.00"" Jt""",
+				        """Rp ""#,0"
+				    )
+
+	measure 'Porsi Belanja Modal %' =
+			
+			DIVIDE ( [Belanja Modal (5.2)], [Realisasi Tercatat (BKU)], 0 )
+		formatString: 0.00%
+		displayFolder: 04. Audit Pajak & Belanja
+		lineageTag: 121c46d9-2415-5ff1-9abe-8e6b1cc4566f
+
+	measure 'Total Temuan Audit' =
+			
+			CALCULATE ( COUNTROWS ( fact_financial_ledger ), fact_financial_ledger[governance_flag] <> "Bersih" )
+		formatString: #,##0
+		displayFolder: 04. Audit Pajak & Belanja
+		lineageTag: fb2a1118-6bca-537d-a8f8-66c05063431c
+
+	measure 'Indikasi Salah Kamar (5.1/5.2)' =
+			
+			CALCULATE ( COUNTROWS ( fact_financial_ledger ), fact_financial_ledger[governance_flag] IN { "Indikasi Aset Modal di 5.1 Operasi", "Di Bawah Kapitalisasi di 5.2 Modal", "Barang Serah Masyarakat di 5.2 Modal" } )
+		formatString: #,##0
+		displayFolder: 04. Audit Pajak & Belanja
+		lineageTag: 3644e6a4-d5ad-5246-833c-cc279edb8ca3
+
+	column tx_id
+		dataType: string
+		lineageTag: ca6aef8a-ebf2-47ad-920e-b5e30048eac7
+		summarizeBy: none
+		sourceColumn: tx_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column voucher_no
+		dataType: string
+		lineageTag: cbc39161-600a-45d2-9b7d-0e8a94e17e25
+		summarizeBy: none
+		sourceColumn: voucher_no
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_key
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 322d50bb-7601-4ea5-9417-ca92d2986505
+		summarizeBy: none
+		sourceColumn: date_key
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column bank_settlement_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: e14860ff-1c72-4605-a7d0-f6848b982501
+		summarizeBy: none
+		sourceColumn: bank_settlement_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column unit_key
+		dataType: string
+		lineageTag: b0f6b37a-7819-41e2-9528-91d9d1c0f6b6
+		summarizeBy: none
+		sourceColumn: unit_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column account_key
+		dataType: string
+		lineageTag: 5798a030-2cad-4033-95f1-98b3b89f2d65
+		summarizeBy: none
+		sourceColumn: account_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column tx_description
+		dataType: string
+		lineageTag: 95a2a3cf-37ef-4f93-82ac-5fe2f3e1b488
+		summarizeBy: none
+		sourceColumn: tx_description
+
+		annotation SummarizationSetBy = Automatic
+
+	column gross_ledger_idr
+		dataType: int64
+		formatString: #,0
+		lineageTag: 65ef798c-1317-42fc-a492-5ecc70c6831b
+		summarizeBy: sum
+		sourceColumn: gross_ledger_idr
+
+		annotation SummarizationSetBy = Automatic
+
+	column tax_recorded_idr
+		dataType: int64
+		formatString: 0
+		lineageTag: 4a277afc-3844-4fc1-8448-f2387bc89883
+		summarizeBy: sum
+		sourceColumn: tax_recorded_idr
+
+		annotation SummarizationSetBy = Automatic
+
+	column tax_expected_idr
+		dataType: int64
+		formatString: 0
+		lineageTag: 868d1cd3-e66b-4843-8511-47b4aebf3eda
+		summarizeBy: sum
+		sourceColumn: tax_expected_idr
+
+		annotation SummarizationSetBy = Automatic
+
+	column net_ledger_idr
+		dataType: int64
+		formatString: 0
+		lineageTag: 316e3978-b29a-403c-a881-8eb1acee179e
+		summarizeBy: sum
+		sourceColumn: net_ledger_idr
+
+		annotation SummarizationSetBy = Automatic
+
+	column bank_settled_idr
+		dataType: int64
+		formatString: #,0
+		lineageTag: a4c927ec-9d2b-4d04-82a2-91ea4fff4a61
+		summarizeBy: sum
+		sourceColumn: bank_settled_idr
+
+		annotation SummarizationSetBy = Automatic
+
+	column recon_variance_idr
+		dataType: int64
+		formatString: #,0
+		lineageTag: 3b6e0a41-106d-4db1-a0ea-b07e862d1a5a
+		summarizeBy: sum
+		sourceColumn: recon_variance_idr
+
+		annotation SummarizationSetBy = Automatic
+
+	column recon_status
+		dataType: string
+		lineageTag: 41f63e1c-9670-44d4-8a7a-5754443e14ce
+		summarizeBy: none
+		sourceColumn: recon_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column governance_flag
+		dataType: string
+		lineageTag: aaf9935f-4cdd-42ac-bf12-962c221ecd6a
+		summarizeBy: none
+		sourceColumn: governance_flag
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_open_exception
+		dataType: string
+		lineageTag: 8ca09934-17d5-4e4c-940a-519ca3ab9ef6
+		summarizeBy: none
+		sourceColumn: is_open_exception
+
+		annotation SummarizationSetBy = Automatic
+
+	column aging_days
+		dataType: int64
+		formatString: 0
+		lineageTag: 76a00215-fd53-4213-931b-84bcad3baf85
+		summarizeBy: sum
+		sourceColumn: aging_days
+
+		annotation SummarizationSetBy = Automatic
+
+	column aging_bucket
+		dataType: string
+		lineageTag: f4e1353a-3747-48c5-b103-2366fd2bec5d
+		summarizeBy: none
+		sourceColumn: aging_bucket
+
+		annotation SummarizationSetBy = Automatic
+
+	column exception_root_cause
+		dataType: string
+		lineageTag: 9dc97d60-c487-49fe-8b7b-293bee453f21
+		summarizeBy: none
+		sourceColumn: exception_root_cause
+
+		annotation SummarizationSetBy = Automatic
+
+	column pic_owner
+		dataType: string
+		lineageTag: eab7f103-47f3-4d36-a75a-f4014887d384
+		summarizeBy: none
+		sourceColumn: pic_owner
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_financial_ledger = m
+		mode: import
+		source =
+				let
+				  Source = Csv.Document(File.Contents("D:\BOOTCAMP BUSSINESS INTELEGENCE & DATA ANALYST\project\portfolio BI Developer\data\fact_financial_ledger.csv"), [Delimiter = ",", Columns = 20, QuoteStyle = QuoteStyle.Csv]),
+				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"tx_id", type text}, {"voucher_no", type text}, {"date_key", type date}, {"bank_settlement_date", type date}, {"unit_key", type text}, {"account_key", type text}, {"tx_description", type text}, {"gross_ledger_idr", Int64.Type}, {"tax_recorded_idr", Int64.Type}, {"tax_expected_idr", Int64.Type}, {"net_ledger_idr", Int64.Type}, {"bank_settled_idr", Int64.Type}, {"recon_variance_idr", Int64.Type}, {"recon_status", type text}, {"governance_flag", type text}, {"is_open_exception", type text}, {"aging_days", Int64.Type}, {"aging_bucket", type text}, {"exception_root_cause", type text}, {"pic_owner", type text}}, "en-US")
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+

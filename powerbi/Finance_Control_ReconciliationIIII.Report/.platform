@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Finance_Control_ReconciliationIIII"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "5c215f3b-2bec-417a-8213-e9ef1e93367e"
+  }
+}

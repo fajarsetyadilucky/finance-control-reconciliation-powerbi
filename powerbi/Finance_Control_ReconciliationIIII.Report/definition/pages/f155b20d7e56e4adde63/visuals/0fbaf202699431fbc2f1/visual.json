@@ -1,0 +1,147 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "0fbaf202699431fbc2f1",
+  "position": {
+    "x": 11.599497336236041,
+    "y": 229.09007239066179,
+    "z": 6,
+    "height": 281.287810403724,
+    "width": 614.77335882051011,
+    "tabOrder": 6
+  },
+  "visual": {
+    "visualType": "clusteredColumnChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_date"
+                    }
+                  },
+                  "Property": "month_short"
+                }
+              },
+              "queryRef": "dim_date.month_short",
+              "nativeQueryRef": "month_short",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_budget_plan"
+                    }
+                  },
+                  "Property": "Total Pagu Anggaran"
+                }
+              },
+              "queryRef": "fact_budget_plan.Total Pagu Anggaran",
+              "nativeQueryRef": "Total Pagu Anggaran"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_financial_ledger"
+                    }
+                  },
+                  "Property": "Realisasi Tercatat (BKU)"
+                }
+              },
+              "queryRef": "fact_financial_ledger.Realisasi Tercatat (BKU)",
+              "nativeQueryRef": "Realisasi Tercatat (BKU)"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "valueAxis": [
+        {
+          "properties": {
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Tren Pagu vs Realisasi Bulanan'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "7078b615563db92b0d59",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "dim_date"
+              }
+            },
+            "Property": "month_short"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "67d0b3305f443b822e39",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "fact_budget_plan"
+              }
+            },
+            "Property": "Total Pagu Anggaran"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "6794bd087a89612b5e23",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "fact_financial_ledger"
+              }
+            },
+            "Property": "Realisasi Tercatat (BKU)"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

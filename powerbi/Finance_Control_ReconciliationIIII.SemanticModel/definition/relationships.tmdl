@@ -1,0 +1,24 @@
+relationship 9ffd34f5-601b-593f-ba1b-213f130f52dd
+	fromColumn: fact_budget_plan.account_key
+	toColumn: dim_account.account_key
+
+relationship 20f6333c-2e1a-50c7-b359-15c73b17b4fd
+	fromColumn: fact_budget_plan.unit_key
+	toColumn: dim_unit.unit_key
+
+relationship bf8b391b-cd22-5b39-a349-a33a58b6500b
+	fromColumn: fact_budget_plan.date_key
+	toColumn: dim_date.date_key
+
+relationship 9ec71def-0996-57d8-8347-fc3f67d89a8e
+	fromColumn: fact_financial_ledger.account_key
+	toColumn: dim_account.account_key
+
+relationship 2481195f-245b-54dc-9474-17225ade9ea0
+	fromColumn: fact_financial_ledger.unit_key
+	toColumn: dim_unit.unit_key
+
+relationship 82f99b0d-44dd-50f4-b935-acf1fa7b9be8
+	fromColumn: fact_financial_ledger.date_key
+	toColumn: dim_date.date_key
+

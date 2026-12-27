@@ -1,0 +1,27 @@
+unit_key,unit_code,unit_name,sector_group,unit_head_name,rls_role,rls_email,budget_tier,profile_benchmark,target_absorption_pct
+UNIT_01,UNIT-01,Dinas Kesehatan (Simulasi),Pelayanan Dasar,dr. Hendra Wijaya,Role_UNIT_01,unit_01.controller@finance-sim.local,Pagu Besar (>=120M),Sesuai Target,91.0
+UNIT_02,UNIT-02,Dinas Pendidikan & Kebudayaan,Pelayanan Dasar,Ratna Puspita,Role_UNIT_02,unit_02.controller@finance-sim.local,Pagu Besar (>=120M),Sesuai Target,93.0
+UNIT_03,UNIT-03,Dinas Pekerjaan Umum & Penataan Ruang,Infrastruktur & Ekonomi,Ir. Bambang Sutrisno,Role_UNIT_03,unit_03.controller@finance-sim.local,Pagu Besar (>=120M),Serapan Rendah,68.0
+UNIT_04,UNIT-04,Dinas Pengairan & Tata Ruang,Infrastruktur & Ekonomi,Dedi Kurniawan,Role_UNIT_04,unit_04.controller@finance-sim.local,Pagu Menengah (60M-119M),Sesuai Target,89.0
+UNIT_05,UNIT-05,BPKAD (Keuangan & Aset Daerah),Tata Kelola & Pemerintahan,Fajar Setyadi (Sim),Role_UNIT_05,unit_05.controller@finance-sim.local,Pagu Besar (>=120M),Sesuai Target,94.0
+UNIT_06,UNIT-06,Badan Pendapatan Daerah (Bapenda),Tata Kelola & Pemerintahan,Siti Rahmawati,Role_UNIT_06,unit_06.controller@finance-sim.local,Pagu Menengah (60M-119M),Sesuai Target,92.0
+UNIT_07,UNIT-07,Dinas Pertanian & Ketahanan Pangan,Infrastruktur & Ekonomi,Agus Santoso,Role_UNIT_07,unit_07.controller@finance-sim.local,Pagu Menengah (60M-119M),Sesuai Target,87.0
+UNIT_08,UNIT-08,"Dinas Perdagangan, Koperasi & UMKM",Infrastruktur & Ekonomi,Rina Oktaviani,Role_UNIT_08,unit_08.controller@finance-sim.local,Pagu Menengah (60M-119M),Risiko Lampaui Pagu,102.0
+UNIT_09,UNIT-09,Dinas Komunikasi & Informatika,Tata Kelola & Pemerintahan,Budi Prasetyo,Role_UNIT_09,unit_09.controller@finance-sim.local,Pagu Menengah (60M-119M),Sesuai Target,95.0
+UNIT_10,UNIT-10,Dinas Perhubungan,Infrastruktur & Ekonomi,Taufik Hidayat,Role_UNIT_10,unit_10.controller@finance-sim.local,Pagu Menengah (60M-119M),Sesuai Target,88.0
+UNIT_11,UNIT-11,Dinas Lingkungan Hidup,Pelayanan Dasar,Lestari Ningrum,Role_UNIT_11,unit_11.controller@finance-sim.local,Pagu Menengah (60M-119M),Serapan Rendah,71.0
+UNIT_12,UNIT-12,Dinas Sosial,Pelayanan Dasar,Yudi Hartono,Role_UNIT_12,unit_12.controller@finance-sim.local,Pagu Menengah (60M-119M),Sesuai Target,90.0
+UNIT_13,UNIT-13,Dinas Kependudukan & Catatan Sipil,Tata Kelola & Pemerintahan,Maya Anggraini,Role_UNIT_13,unit_13.controller@finance-sim.local,Pagu Kecil (<60M),Sesuai Target,92.0
+UNIT_14,UNIT-14,Dinas Penanaman Modal & PTSP,Infrastruktur & Ekonomi,Eko Saputra,Role_UNIT_14,unit_14.controller@finance-sim.local,Pagu Kecil (<60M),Sesuai Target,89.0
+UNIT_15,UNIT-15,BKPSDM (Kepegawaian & SDM),Tata Kelola & Pemerintahan,Nia Kurniasih,Role_UNIT_15,unit_15.controller@finance-sim.local,Pagu Kecil (<60M),Sesuai Target,91.0
+UNIT_16,UNIT-16,Inspektorat Daerah,Tata Kelola & Pemerintahan,Arif Rahman,Role_UNIT_16,unit_16.controller@finance-sim.local,Pagu Kecil (<60M),Sesuai Target,90.0
+UNIT_17,UNIT-17,Bappeda (Perencanaan & Litbang),Tata Kelola & Pemerintahan,Dewi Kartika,Role_UNIT_17,unit_17.controller@finance-sim.local,Pagu Kecil (<60M),Serapan Rendah,73.0
+UNIT_18,UNIT-18,Dinas Pemberdayaan Masyarakat Desa,Pelayanan Dasar,Hadi Kusuma,Role_UNIT_18,unit_18.controller@finance-sim.local,Pagu Kecil (<60M),Sesuai Target,89.0
+UNIT_19,UNIT-19,"Dinas Pemuda, Olahraga & Pariwisata",Pelayanan Dasar,Andi Pratama,Role_UNIT_19,unit_19.controller@finance-sim.local,Pagu Kecil (<60M),Risiko Lampaui Pagu,103.0
+UNIT_20,UNIT-20,Dinas Tenaga Kerja & Transmigrasi,Infrastruktur & Ekonomi,Sari Wulandari,Role_UNIT_20,unit_20.controller@finance-sim.local,Pagu Kecil (<60M),Sesuai Target,87.0
+UNIT_21,UNIT-21,Dinas Pemberdayaan Perempuan & Anak,Pelayanan Dasar,Fitri Handayani,Role_UNIT_21,unit_21.controller@finance-sim.local,Pagu Kecil (<60M),Sesuai Target,90.0
+UNIT_22,UNIT-22,Dinas Perumahan & Permukiman,Infrastruktur & Ekonomi,Rizky Ramadhan,Role_UNIT_22,unit_22.controller@finance-sim.local,Pagu Menengah (60M-119M),Serapan Rendah,69.0
+UNIT_23,UNIT-23,Sekretariat Daerah (Setda),Tata Kelola & Pemerintahan,Wahyu Nugroho,Role_UNIT_23,unit_23.controller@finance-sim.local,Pagu Menengah (60M-119M),Risiko Lampaui Pagu,101.0
+UNIT_24,UNIT-24,Sekretariat DPRD,Tata Kelola & Pemerintahan,Teguh Wibowo,Role_UNIT_24,unit_24.controller@finance-sim.local,Pagu Menengah (60M-119M),Sesuai Target,92.0
+UNIT_25,UNIT-25,Satpol PP & Pemadam Kebakaran,Pelayanan Dasar,Joko Susilo,Role_UNIT_25,unit_25.controller@finance-sim.local,Pagu Kecil (<60M),Risiko Lampaui Pagu,102.0
+UNIT_26,UNIT-26,BPBD (Penanggulangan Bencana),Pelayanan Dasar,Bayu Setiawan,Role_UNIT_26,unit_26.controller@finance-sim.local,Pagu Kecil (<60M),Sesuai Target,88.0

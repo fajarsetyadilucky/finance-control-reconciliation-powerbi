@@ -1,0 +1,7 @@
+role Unit_03_UnderAbsorbed
+	modelPermission: read
+
+	tablePermission dim_unit = [unit_key] == "UNIT_03"
+
+	annotation PBI_Id = 76a1bad635be44a28c7ed48e5229ca5b
+

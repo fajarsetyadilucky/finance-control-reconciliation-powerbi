@@ -1,0 +1,234 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "3a99f8f62c7b6d8cb28f",
+  "position": {
+    "x": 0,
+    "y": 98.799644885173961,
+    "z": 14,
+    "height": 149.5716846178328,
+    "width": 1279.9864493542607,
+    "tabOrder": 14
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_financial_ledger"
+                    }
+                  },
+                  "Property": "Belanja Operasi (5.1)"
+                }
+              },
+              "queryRef": "fact_financial_ledger.Belanja Operasi (5.1)",
+              "nativeQueryRef": "Belanja Operasi (5.1)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_financial_ledger"
+                    }
+                  },
+                  "Property": "Belanja Modal (5.2)"
+                }
+              },
+              "queryRef": "fact_financial_ledger.Belanja Modal (5.2)",
+              "nativeQueryRef": "Belanja Modal (5.2)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_financial_ledger"
+                    }
+                  },
+                  "Property": "Porsi Belanja Modal %"
+                }
+              },
+              "queryRef": "fact_financial_ledger.Porsi Belanja Modal %",
+              "nativeQueryRef": "Porsi Belanja Modal %"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_financial_ledger"
+                    }
+                  },
+                  "Property": "Total Temuan Audit"
+                }
+              },
+              "queryRef": "fact_financial_ledger.Total Temuan Audit",
+              "nativeQueryRef": "Total Temuan Audit"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_financial_ledger"
+                    }
+                  },
+                  "Property": "Indikasi Salah Kamar (5.1/5.2)"
+                }
+              },
+              "queryRef": "fact_financial_ledger.Indikasi Salah Kamar (5.1/5.2)",
+              "nativeQueryRef": "Indikasi Salah Kamar (5.1/5.2)"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "fact_financial_ledger"
+                  }
+                },
+                "Property": "Belanja Operasi (5.1)"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "objects": {
+      "smallMultiplesHeader": [
+        {
+          "properties": {
+            "displayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "default"
+          }
+        }
+      ],
+      "value": [
+        {
+          "properties": {
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_financial_ledger.Belanja Operasi (5.1)"
+          }
+        },
+        {
+          "properties": {
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_financial_ledger.Belanja Modal (5.2)"
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "829636a3d0c6c5493be4",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "fact_financial_ledger"
+              }
+            },
+            "Property": "Belanja Operasi (5.1)"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "d55ecaa6fe595a1bcdf7",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "fact_financial_ledger"
+              }
+            },
+            "Property": "Belanja Modal (5.2)"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "3f8fb1d19ea95e5537ef",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "fact_financial_ledger"
+              }
+            },
+            "Property": "Porsi Belanja Modal %"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "781606f5a78395d66459",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "fact_financial_ledger"
+              }
+            },
+            "Property": "Total Temuan Audit"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "c940c7a98514a0a72f79",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "fact_financial_ledger"
+              }
+            },
+            "Property": "Indikasi Salah Kamar (5.1/5.2)"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

@@ -1,0 +1,91 @@
+table dim_account
+	lineageTag: 8d144e14-ba4a-476f-aa78-83692f4e58f1
+
+	column account_key
+		dataType: string
+		lineageTag: b2a35e4f-d7c5-4ef8-85f8-3abaef299f02
+		summarizeBy: none
+		sourceColumn: account_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column account_code
+		dataType: string
+		lineageTag: 44e4eb8e-89df-4844-9c9f-48224b1045c2
+		summarizeBy: none
+		sourceColumn: account_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column account_name
+		dataType: string
+		lineageTag: 5ca349f3-87f7-41cf-a97b-7a6c91e8edc3
+		summarizeBy: none
+		sourceColumn: account_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column expense_class
+		dataType: string
+		lineageTag: c8a69b17-8873-4e30-ba40-353ce23c5332
+		summarizeBy: none
+		sourceColumn: expense_class
+
+		annotation SummarizationSetBy = Automatic
+
+	column account_group
+		dataType: string
+		lineageTag: 521b1cf6-fe17-46a8-bf5d-470063874a6f
+		summarizeBy: none
+		sourceColumn: account_group
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_capex
+		dataType: int64
+		formatString: 0
+		lineageTag: f17e1e3d-c904-4b9b-8ce0-eac1f20e0215
+		summarizeBy: none
+		sourceColumn: is_capex
+
+		annotation SummarizationSetBy = User
+
+	column cap_threshold_idr
+		dataType: int64
+		formatString: 0
+		lineageTag: ecc8b457-73bf-4c72-a054-021d6c7c261d
+		summarizeBy: none
+		sourceColumn: cap_threshold_idr
+
+		annotation SummarizationSetBy = User
+
+	column default_tax_type
+		dataType: string
+		lineageTag: af0443d4-19ff-4127-be63-15d97a11462e
+		summarizeBy: none
+		sourceColumn: default_tax_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column alloc_weight
+		dataType: double
+		lineageTag: e744c6ce-1cb5-45ae-a99a-32981908aff2
+		summarizeBy: none
+		sourceColumn: alloc_weight
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition dim_account = m
+		mode: import
+		source =
+				let
+				  Source = Csv.Document(File.Contents("D:\BOOTCAMP BUSSINESS INTELEGENCE & DATA ANALYST\project\portfolio BI Developer\data\dim_account.csv"), [Delimiter = ",", Columns = 9, QuoteStyle = QuoteStyle.Csv]),
+				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"account_key", type text}, {"account_code", type text}, {"account_name", type text}, {"expense_class", type text}, {"account_group", type text}, {"is_capex", Int64.Type}, {"cap_threshold_idr", Int64.Type}, {"default_tax_type", type text}, {"alloc_weight", type number}}, "en-US")
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+
