@@ -4,6 +4,19 @@ End-to-end Business Intelligence portfolio project simulating **Government Finan
 
 ---
 
+## Dashboard Preview
+
+### 1. Kontrol Anggaran & Serapan 26 OPD
+![Kontrol Anggaran dan Serapan](docs/images/01_kontrol_anggaran_serapan.png)
+
+### 2. Rekonsiliasi Kas BKU vs SP2D Bank
+![Rekonsiliasi Kas BKU vs SP2D Bank](docs/images/02_rekonsiliasi_bku_sp2d.png)
+
+### 3. Audit Belanja (5.1/5.2) & Pajak
+![Audit Belanja dan Pajak](docs/images/03_audit_belanja_pajak.png)
+
+---
+
 ## Business Problem & Objectives
 
 Regional financial management teams often face three recurring blind spots:
